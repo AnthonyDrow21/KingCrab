@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://biy3palrgcpia"]
+
+[ext_resource type="Texture2D" uid="uid://cu2tsa2kkqbbo" path="res://Assets/Pixel Fantasy Playing Cards/Playing Cards/card-clubs-1.png" id="1_t06nn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ra2i3"]
+size = Vector2(96, 144)
+
+[node name="Card" type="Area2D" unique_id=629491186]
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=1703126532]
+texture = ExtResource("1_t06nn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=960036760]
+shape = SubResource("RectangleShape2D_ra2i3")
