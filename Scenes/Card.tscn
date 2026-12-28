@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://biy3palrgcpia"]
 
-[ext_resource type="Texture2D" uid="uid://cu2tsa2kkqbbo" path="res://Assets/Pixel Fantasy Playing Cards/Playing Cards/card-clubs-1.png" id="1_t06nn"]
+[ext_resource type="Script" uid="uid://fr5vwdhhej1g" path="res://Scenes/Card.gd" id="1_3p273"]
+[ext_resource type="Texture2D" uid="uid://cu2tsa2kkqbbo" path="res://Assets/Playing Cards/card-clubs-1.png" id="2_3p273"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ra2i3"]
 size = Vector2(96, 144)
 
 [node name="Card" type="Area2D" unique_id=629491186]
-
-[node name="CardImage" type="Sprite2D" parent="." unique_id=1703126532]
-texture = ExtResource("1_t06nn")
+script = ExtResource("1_3p273")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=960036760]
 shape = SubResource("RectangleShape2D_ra2i3")
+
+[node name="Visual" type="Node2D" parent="." unique_id=80542502]
+
+[node name="CardImage" type="Sprite2D" parent="Visual" unique_id=1703126532]
+texture = ExtResource("2_3p273")
+
+[node name="Shadow" type="Sprite2D" parent="Visual" unique_id=347006497]

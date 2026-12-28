@@ -10,3 +10,9 @@ script = ExtResource("2_kln2b")
 
 [node name="Card" parent="CardManager" unique_id=629491186 instance=ExtResource("1_idj7w")]
 position = Vector2(301, 236)
+
+[node name="Card2" parent="CardManager" unique_id=944658395 instance=ExtResource("1_idj7w")]
+position = Vector2(434, 250)
+
+[node name="Card3" parent="CardManager" unique_id=1789601258 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 249)
