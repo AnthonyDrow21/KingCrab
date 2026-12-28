@@ -23,8 +23,6 @@ var base_z := 0
 
 func _ready() -> void:
 	base_z = z_index
-	suit = Suit.values().pick_random();
-	value = randi_range(1, 13);
 	update_texture();
 	#shadow.texture = $Visual/CardImage.texture
 

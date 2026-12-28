@@ -1,3 +1,4 @@
+class_name CardManager
 extends Node2D
 
 @export var radius := 900.0         # larger = flatter arc

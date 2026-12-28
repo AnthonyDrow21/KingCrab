@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://biy3palrgcpia"]
 
 [ext_resource type="Script" uid="uid://fr5vwdhhej1g" path="res://Scenes/Card.gd" id="1_3p273"]
-[ext_resource type="Texture2D" uid="uid://cu2tsa2kkqbbo" path="res://Assets/Playing Cards/card-clubs-1.png" id="2_3p273"]
+[ext_resource type="Texture2D" uid="uid://bxbgf2jgpuces" path="res://Assets/Playing Cards/card-blank.png" id="2_3p273"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ra2i3"]
 size = Vector2(96, 144)
