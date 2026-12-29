@@ -6,7 +6,7 @@ extends Node2D
 @export var max_spread := 40.0      # widest the whole fan can get, in degrees
 @export var bottom_margin := 100.0  # middle card's center to screen bottom
 
-const CARD_COLLISION_MASK = 1;
+const TOWER_COLLISION_MASK = 2;
 var screenSize;
 var currentSelectedCard: Card;
 var currentHoveredCard: Card;
@@ -33,7 +33,7 @@ func arrange() -> void:
 		cards[i].rotation = angle
 
 func _process(delta: float) -> void:
-	var topCard := _get_top_card();
+	var topCard := getTopCard();
 	#var topCard := raycastForCard();
 	if topCard != currentHoveredCard:
 		# If the current hovered card is not the one we intersected, then unhover the previous card.
@@ -52,18 +52,29 @@ func _process(delta: float) -> void:
 func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.is_pressed():
-			var card = _get_top_card();
+			var card = getTopCard();
 			#var card = raycastForCard();
 			if card:
 				currentSelectedCard = card;
 				currentSelectedCard.rotation = 0.0;
 		elif event.is_released():
+			# Check if the mouse is colliding with a tower or something that is a child of a tower, and if so then add a card to the tower.
+			var result = raycastForCard(2);
+			if result != null and currentSelectedCard != null:
+				var towerParent := NodeUtils.find_ancestor(result, Tower) as Tower
+				if result is Tower:
+					result.addCard(currentSelectedCard);
+				elif towerParent != null:
+					towerParent.addCard(currentSelectedCard);
+			
+			# Unselect the card.
 			currentSelectedCard = null;
+			
 			# Reset the hand to normal after the left mouse button is released.
 			arrange();
 	pass;
 
-func raycastForCard() -> Card:
+func raycastForCard(collisionMask: int):
 	# Get the 2d world.
 	var spaceState = get_world_2d().get_direct_space_state();
 	
@@ -71,7 +82,7 @@ func raycastForCard() -> Card:
 	var query = PhysicsPointQueryParameters2D.new();
 	query.position = get_global_mouse_position();
 	query.collide_with_areas = true;
-	query.collision_mask = CARD_COLLISION_MASK;
+	query.collision_mask = collisionMask;
 	
 	# Call the raycast function and return the result if not null.
 	var result = spaceState.intersect_point(query);
@@ -79,7 +90,7 @@ func raycastForCard() -> Card:
 		return result[0].collider;
 	return null;
 
-func _get_top_card() -> Card:
+func getTopCard() -> Card:
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = get_global_mouse_position()
 	query.collide_with_areas = true
