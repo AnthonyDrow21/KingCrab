@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bxbgf2jgpuces" path="res://Assets/Playing Cards/card-blank.png" id="2_tpt2e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ra2i3"]
-size = Vector2(96, 144)
+size = Vector2(76, 116)
 
 [node name="Tower" type="Area2D" unique_id=87490484]
 collision_layer = 2
@@ -12,6 +12,7 @@ collision_mask = 2
 script = ExtResource("1_4yjk7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1893336960]
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_tpt2e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1825506375]

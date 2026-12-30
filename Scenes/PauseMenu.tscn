@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dxmgssalma1w6"]
+
+[ext_resource type="Script" uid="uid://c5jjag8b5aco2" path="res://Scenes/PauseMenu.gd" id="1_lj4oq"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1839590632]
+process_mode = 3
+layer = 100
+script = ExtResource("1_lj4oq")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1453804828]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="CenterContainer" type="CenterContainer" parent="Dim" unique_id=1195400770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dim/CenterContainer" unique_id=1646528207]
+layout_mode = 2
+
+[node name="BtnResume" type="Button" parent="Dim/CenterContainer/VBoxContainer" unique_id=878648441]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+
+[node name="BtnQuit" type="Button" parent="Dim/CenterContainer/VBoxContainer" unique_id=1194940124]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="Dim/CenterContainer/VBoxContainer/BtnResume" to="." method="_on_btn_resume_pressed"]
+[connection signal="pressed" from="Dim/CenterContainer/VBoxContainer/BtnQuit" to="." method="_on_btn_quit_pressed"]

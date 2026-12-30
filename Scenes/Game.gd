@@ -7,6 +7,9 @@ var hands: Array[Hand] = [];
 var deck := Deck.new();
 
 func _ready() -> void:
+	# Add UI elements.
+	add_child(preload("res://Scenes/PauseMenu.tscn").instantiate());
+	
 	var screen := get_viewport().get_visible_rect().size;
 	var edgeDistance := 130.0;
 	var seats := [   # [position, rotation in degrees]
