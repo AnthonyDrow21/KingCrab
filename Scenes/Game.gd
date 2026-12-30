@@ -1,8 +1,11 @@
 extends Node2D
 
 @export_range(2, 4) var num_players := 4;
-var card = preload("res://Scenes/Card.tscn")
 var hands: Array[Hand] = [];
+
+const TOWER_SCENE := preload("res://Scenes/Tower.tscn")
+var towerDistance := 100.0
+var towers: Array[Tower] = [];
 
 var deck := Deck.new();
 
@@ -19,6 +22,7 @@ func _ready() -> void:
 		[Vector2(screen.x - edgeDistance, screen.y / 2), -90], # right
 	]
 	for i in num_players:
+		# Make a hand for each player.
 		var hand := Hand.new();
 		hand.position = seats[i][0];
 		hand.rotation_degrees = seats[i][1];
@@ -27,6 +31,13 @@ func _ready() -> void:
 		hand.faceUp = i == 0;
 		add_child(hand);
 		hands.append(hand);
+		
+		# Make a tower for each player.
+		var tower := TOWER_SCENE.instantiate();
+		tower.position = hand.to_global(Vector2(0, -towerDistance))
+		tower.rotation = hand.rotation
+		add_child(tower)
+		towers.append(tower) 
 	deal(5);
 
 func deal(count: int) -> void:
