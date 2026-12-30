@@ -1,14 +1,10 @@
 [gd_scene format=3 uid="uid://bprg4pu0idcso"]
 
 [ext_resource type="Script" uid="uid://ba1qikq5dpmh2" path="res://Scenes/Game.gd" id="1_kln2b"]
-[ext_resource type="Script" uid="uid://bvokajp13mkx7" path="res://Scenes/CardManager.gd" id="2_kln2b"]
 [ext_resource type="PackedScene" uid="uid://cgwqxx47mk8vk" path="res://Scenes/Tower.tscn" id="3_kln2b"]
 
 [node name="Game" type="Node2D" unique_id=1676981097]
 script = ExtResource("1_kln2b")
-
-[node name="CardManager" type="Node2D" parent="." unique_id=829838529]
-script = ExtResource("2_kln2b")
 
 [node name="Tower" parent="." unique_id=87490484 instance=ExtResource("3_kln2b")]
 position = Vector2(563, 387)

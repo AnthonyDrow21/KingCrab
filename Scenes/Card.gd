@@ -17,18 +17,21 @@ enum Suit{CLUBS, DIAMONDS, HEARTS, SPADES};
 @export var suit: Suit = Suit.SPADES;
 @export_range(1, 13) var value: int = 1;
 
+var faceUp := true
 var hovered := false
 var tween: Tween
 var base_z := 0
 
 func _ready() -> void:
 	base_z = z_index
-	update_texture();
+	updateTexture();
 	#shadow.texture = $Visual/CardImage.texture
 
-func update_texture():
-	var suitName: String = Suit.keys()[suit].to_lower();
-	var fileString: String = "res://Assets/Playing Cards/card-%s-%d.png" % [suitName, value];
+func updateTexture():
+	var fileString := "res://Assets/Playing Cards/card-back1.png";
+	if faceUp:
+		var suitName: String = Suit.keys()[suit].to_lower();
+		fileString = "res://Assets/Playing Cards/card-%s-%d.png" % [suitName, value];
 	var texture: Texture2D = load(fileString)
 	$Visual/CardImage.texture = texture;
 	pass;
@@ -53,3 +56,7 @@ func _process(delta: float) -> void:
 		var offset_x := get_local_mouse_position().x / (shape.size.x / 2.0)
 		target = deg_to_rad(clampf(offset_x, -1.0, 1.0) * max_tilt)
 	visual.rotation = lerp_angle(visual.rotation, target, 1.0 - exp(-12.0 * delta))
+
+func setFaceUp(isFaceUp: bool):
+	faceUp = isFaceUp;
+	updateTexture();

@@ -1,10 +1,14 @@
-class_name CardManager
+class_name Hand
 extends Node2D
 
-@export var radius := 900.0         # larger = flatter arc
+const CARD_SCENE := preload("res://Scenes/Card.tscn")   # adjust the path
+
+var interactive := false;
+var faceUp := false;
+
+@export var radius := 500.0         # larger = flatter arc
 @export var angle_step := 6.0       # degrees between neighboring cards
 @export var max_spread := 40.0      # widest the whole fan can get, in degrees
-@export var bottom_margin := 100.0  # middle card's center to screen bottom
 
 const TOWER_COLLISION_MASK = 2;
 var screenSize;
@@ -22,32 +26,32 @@ func arrange() -> void:
 		return
 
 	# The fan rotates around a point far below the screen
-	var pivot := Vector2(screenSize.x / 2.0, screenSize.y - bottom_margin + radius)
+	var pivot := Vector2(0, radius);
+	#var pivot := Vector2(screenSize.x / 2.0, screenSize.y - bottom_margin + radius)
 
 	# Squeeze the cards together if the hand gets large
 	var step := minf(angle_step, max_spread / maxi(count - 1, 1))
 
 	for i in count:
 		var angle := deg_to_rad((i - (count - 1) / 2.0) * step)
-		cards[i].global_position = pivot + Vector2.UP.rotated(angle) * radius
+		cards[i].position = pivot + Vector2.UP.rotated(angle) * radius
 		cards[i].rotation = angle
 
+func addCard(suit: Card.Suit, value: int) -> void:
+	var newCard: Card = CARD_SCENE.instantiate();
+	newCard.suit = suit;
+	newCard.value = value;
+	#newCard.setFaceUp(faceUp);
+	add_child(newCard);
+	arrange();
+
 func _process(delta: float) -> void:
-	var topCard := getTopCard();
-	#var topCard := raycastForCard();
-	if topCard != currentHoveredCard:
-		# If the current hovered card is not the one we intersected, then unhover the previous card.
-		if is_instance_valid(currentHoveredCard):
-			currentHoveredCard.set_hover(false);
-		currentHoveredCard = topCard;
-	
-	if currentHoveredCard:
-		currentHoveredCard.set_hover(true);
+	handleHover();
 		
 	# Update the selected card's position if the mouse is being clicked.
 	if currentSelectedCard:
 		var mousePosition = get_global_mouse_position();
-		currentSelectedCard.position = Vector2(clamp(mousePosition.x, 0, screenSize.x), clamp(mousePosition.y, 0, screenSize.y));
+		currentSelectedCard.global_position = Vector2(clamp(mousePosition.x, 0, screenSize.x), clamp(mousePosition.y, 0, screenSize.y));
 
 func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -105,3 +109,17 @@ func getTopCard() -> Card:
 		if top == null or card.get_index() > top.get_index():
 			top = card
 	return top
+
+func handleHover() -> void:
+	if interactive == false:
+		return
+	
+	var topCard := getTopCard();
+	if topCard != currentHoveredCard:
+		# If the current hovered card is not the one we intersected, then unhover the previous card.
+		if is_instance_valid(currentHoveredCard):
+			currentHoveredCard.set_hover(false);
+		currentHoveredCard = topCard;
+	
+	if currentHoveredCard:
+		currentHoveredCard.set_hover(true);
